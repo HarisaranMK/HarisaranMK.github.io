@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.K. Hari Saran — Paid Media &amp; Tracking Library</title>
+  <meta name="description" content="M.K. Hari Saran — Paid Media &amp; Conversion Tracking Specialist in Hyderabad, India. Interactive 3D library covering Google Ads, Meta Ads, LinkedIn Ads, GA4, GTM, CAPI, OCT, and Looker Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #F1ECE1;
+      color: #1A1816;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .room-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse at 50% 42%, rgba(252,249,242,0.88) 0%, rgba(238,232,218,0.68) 72%, rgba(222,215,199,0.84) 100%);
+    }
+    .room-dots {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.045;
+      background-image: radial-gradient(#3B3429 0.7px, transparent 0.7px);
+      background-size: 5px 5px;
+    }
+
+    .masthead {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      width: max-content;
+      max-width: 96vw;
+    }
+    .masthead-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.30em;
+      color: #1C1A17;
+      margin: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .masthead-sub {
+      margin: 6px 0 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(28,26,23,0.48);
+    }
+    .filter-pills {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: auto;
+      transition: opacity 0.25s ease;
+    }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(28,26,23,0.16);
+      background: transparent;
+      color: rgba(28,26,23,0.56);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .pill:hover {
+      border-color: rgba(28,26,23,0.4);
+      color: #1C1A17;
+    }
+    .pill.active {
+      background: #1C1A17;
+      color: #F4EFE4;
+      border-color: #1C1A17;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 26px;
+      left: 36px;
+      z-index: 60;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(26,24,22,0.65);
+      background: none;
+      border: 0;
+      padding: 6px 8px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .back-btn:hover { color: #1A1816; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .shelf-shadow {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(38,29,18,0.30) 0px,
+        rgba(38,29,18,0.15) 3px,
+        rgba(38,29,18,0.06) 12px,
+        rgba(38,29,18,0) 40px,
+        rgba(38,29,18,0) 64px
+      );
+    }
+
+    .book-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+    .book-wrap.dimmed {
+      opacity: 0.20 !important;
+    }
+    .book-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .face {
+      position: absolute;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .face-spine {
+      left: 0;
+      top: 0;
+      transform: translateZ(0px);
+    }
+    .face-spine canvas,
+    .face-cover canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .face-cover {
+      top: 0;
+      transform-origin: left center;
+      transform: rotateY(90deg);
+    }
+    .face-head {
+      left: 0;
+      top: 0;
+      transform-origin: bottom center;
+      transform: rotateX(90deg);
+    }
+    .face-fore {
+      left: 0;
+      top: 0;
+    }
+
+    .book-caption {
+      position: fixed;
+      z-index: 25;
+      pointer-events: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(26,24,22,0.74);
+      white-space: nowrap;
+      text-align: center;
+      transform: translateX(-50%);
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .active-rect-shadow {
+      position: fixed;
+      z-index: 6;
+      pointer-events: none;
+      background: rgb(30,21,12);
+      opacity: 0;
+      will-change: transform, opacity, filter;
+    }
+    .active-contact-shadow {
+      position: fixed;
+      z-index: 7;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(28,20,12,0.38) 0%, rgba(28,20,12,0.14) 52%, rgba(28,20,12,0) 78%);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .unfold-sheet {
+      position: fixed;
+      z-index: 32;
+      pointer-events: none;
+      transform-origin: right center;
+      opacity: 0;
+      background:
+        radial-gradient(rgba(59,52,41,0.04) 0.7px, transparent 0.7px),
+        linear-gradient(100deg, #F7F3EA 0%, #EEE8DB 100%);
+      background-size: 5px 5px, 100% 100%;
+      box-shadow: -14px 6px 34px rgba(40,30,18,0.20), inset -18px 0 32px rgba(42,32,22,0.08);
+      will-change: transform, opacity, width, height;
+    }
+    .unfold-sheet-shade {
+      position: absolute;
+      inset: 0;
+      background: #2A2016;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spread {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+    .spread-col {
+      padding-left: 9.6vw;
+      width: min(470px, 36vw);
+      box-sizing: content-box;
+      pointer-events: none;
+    }
+    .spread-col.interactive { pointer-events: auto; }
+    .spread-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(28,26,23,0.48);
+      margin: 0 0 12px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .spread-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(44px, 5.2vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #191714;
+      margin: 0 0 20px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .spread-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.66;
+      color: rgba(28,26,23,0.70);
+      margin: 0 0 30px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .spread-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .cta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(26,24,22,0.34);
+      background: transparent;
+      color: #1A1816;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .cta-pill:hover {
+      background: #1A1816;
+      color: #F4EFE4;
+      border-color: #1A1816;
+    }
+    .next-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(26,24,22,0.26);
+      background: transparent;
+      color: #1A1816;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .next-circle:hover {
+      background: #1A1816;
+      color: #F4EFE4;
+      border-color: #1A1816;
+    }
+
+    /* Story / Detail modal */
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(26,24,22,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .story-modal.open { display: flex; }
+    .story-card {
+      background: #FAF6EC;
+      border: 1px solid rgba(28,26,23,0.16);
+      max-width: 540px;
+      width: 100%;
+      padding: 34px 36px;
+      color: #1A1816;
+      box-shadow: 0 24px 60px rgba(26,20,12,0.26);
+    }
+    .story-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 36px;
+      font-weight: 500;
+      margin: 6px 0 14px;
+      line-height: 1.02;
+    }
+    .story-card p {
+      font-size: 14px;
+      line-height: 1.66;
+      color: rgba(26,24,22,0.78);
+      margin: 0 0 14px;
+    }
+    .story-card ul {
+      margin: 0 0 20px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(26,24,22,0.82);
+    }
+    .story-card li { margin-bottom: 6px; }
+    .story-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(26,24,22,0.52);
+    }
+    .story-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .story-close,
+    .story-ext {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(26,24,22,0.34);
+      background: transparent;
+      color: #1A1816;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .story-ext {
+      background: #1A1816;
+      color: #F4EFE4;
+      border-color: #1A1816;
+    }
+    .story-close:hover {
+      background: #1A1816;
+      color: #F4EFE4;
+    }
+
+    @media (max-width: 760px) {
+      .spread-col {
+        padding-left: 24px;
+        width: calc(100vw - 48px);
+        background: linear-gradient(to right, rgba(241,236,225,0.94), rgba(241,236,225,0.82) 72%, transparent);
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+      .back-btn { left: 16px; top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="room-bg"></div>
+  <div class="room-dots"></div>
+
+  <header class="masthead">
+    <h1 class="masthead-title">M.K. Hari Saran</h1>
+    <p class="masthead-sub">Paid Media &amp; Conversion Tracking · Hyderabad</p>
+    <div class="filter-pills" id="filterPills">
+      <button type="button" class="pill active" data-cat="All">All</button>
+      <button type="button" class="pill" data-cat="Google Ads">Google Ads</button>
+      <button type="button" class="pill" data-cat="Meta Ads">Meta Ads</button>
+      <button type="button" class="pill" data-cat="LinkedIn Ads">LinkedIn Ads</button>
+      <button type="button" class="pill" data-cat="Tracking">Tracking</button>
+    </div>
+  </header>
+
+  <button type="button" class="back-btn" id="backBtn">← Back</button>
+
+  <div class="shelf-shadow" id="shelfShadow"></div>
+  <div class="active-rect-shadow" id="activeRectShadow"></div>
+  <div class="active-contact-shadow" id="activeContactShadow"></div>
+  <div class="stage" id="stage"></div>
+  <div class="book-caption" id="bookCaption"></div>
+
+  <div class="unfold-sheet" id="unfoldSheet">
+    <div class="unfold-sheet-shade" id="unfoldSheetShade"></div>
+  </div>
+
+  <section class="spread" id="spread" aria-hidden="true">
+    <div class="spread-col" id="spreadCol">
+      <p class="spread-meta" id="spreadMeta"></p>
+      <h2 class="spread-title" id="spreadTitle"></h2>
+      <p class="spread-desc" id="spreadDesc"></p>
+      <div class="spread-actions" id="spreadActions">
+        <button type="button" class="cta-pill" id="readStoryBtn">View Details</button>
+        <a class="cta-pill" id="liveLinkBtn" href="#" target="_blank" rel="noopener" style="display:none;">Open Report ↗</a>
+        <button type="button" class="next-circle" id="nextBookBtn" aria-label="Next volume">→</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true">
+    <div class="story-card">
+      <div class="story-meta" id="modalMeta"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <ul id="modalBullets"></ul>
+      <div class="story-footer">
+        <a class="story-ext" id="modalExtLink" href="#" target="_blank" rel="noopener" style="display:none;">Open Live Link ↗</a>
+        <button type="button" class="story-close" id="modalCloseBtn">Close Volume</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const CDN = 'https://vivid-motion-assets-cdn.vercel.app/vol3/08-folio-press/';
+    const INITIAL_BOOK = 1; // VAYUTIME PPC pulled forward at load
+    const PHI = 17;
+
+    // 24 Verified Portfolio Volumes (Zero Google Sheets, Zero VayuTime LinkedIn, Zero Web Builds)
+    const BOOKS = [
+      {
+        spine: 'LTIMINDTREE', col: '#1F2F58', mat: 'cloth', foil: 'gold', emb: 7, ep: 'p', bands: 'raised', w: 92, h: 0.98, art: 'arch',
+        ed: 'I', group: 'Google Ads', cat: 'EXPERIENCE', year: '2022–26',
+        desc: 'Google Ads Specialist at LTIMindtree in Hyderabad — managing Search, PMax, Display, YouTube, Shopping, keyword hygiene, budget pacing, and GA4/GTM validation.',
+        details: [
+          'Role: Google Ads Specialist · LTIMindtree, Hyderabad (Mar 2022 – Aug 2026)',
+          'Managed Search, Performance Max, Display, YouTube, and Shopping campaigns',
+          'Owned keyword research, match types, search terms, and negative keyword hygiene',
+          'Validated GA4 and GTM conversion tracking for accurate reporting'
+        ]
+      },
+      {
+        spine: 'VAYUTIME PPC', col: '#B5342A', mat: 'cloth', foil: 'cream', emb: 0, ep: 'f', bands: 'rules', w: 94, h: 0.97, art: 'lighthouse',
+        ed: 'II', group: 'Google Ads', cat: 'LIVE REPORT', year: '2026',
+        desc: '2-page Looker Studio e-commerce report (simulated 30-day data): ₹87,046.17 ad spend, ₹594,919.00 revenue, 6.83x blended ROAS, 81 purchases, and ₹276,706.34 net profit after ads.',
+        linkLabel: 'Open Looker Studio ↗',
+        link: 'https://datastudio.google.com/reporting/0cdf0411-3b4a-44ba-90b1-c45c129a42ec',
+        details: [
+          'Simulated 30-day portfolio: ₹87,046.17 spend · ₹594,919.00 revenue',
+          'Blended ROAS: 6.83x · Purchases: 81 · Avg CPA: ₹1,074.64',
+          'Connected to Shopify Custom Pixel 256377125, GTM-WPLXZ5WH, and GA4 G-9NR1TY0CD2',
+          'Executive Overview + Tier & SKU Profit Audit pages'
+        ]
+      },
+      {
+        spine: 'CLOUDFLOW B2B', col: '#1D5660', mat: 'cloth', foil: 'gold', emb: 29, ep: 'f', bands: 'rules', w: 88, h: 0.96, art: 'glacier',
+        ed: 'III', group: 'LinkedIn Ads', cat: 'LIVE REPORT', year: '2026',
+        desc: 'Full-stack B2B SaaS LinkedIn Ads lab (USD): all 7 objectives, dedicated GTM container, retargeting audiences, and 90-day Looker Studio pipeline ROAS dashboard.',
+        linkLabel: 'Open Looker Studio ↗',
+        link: 'https://datastudio.google.com/reporting/eb47d532-b602-4505-8ce6-d0b0edb5e77c',
+        details: [
+          'Ad Account 563344324 (USD, $0.00 live spend, all Paused/Draft)',
+          'GTM-K8PSGC8H · Partner ID 11624545 · Conversion ID 33920721',
+          'Simulated 90-day data: $38,228.68 spend · 738 leads · 18.04x pipeline ROAS',
+          'Raw underlying data sheets omitted to follow data-privacy best practices'
+        ]
+      },
+      {
+        spine: 'TRAILHAUS CVR', col: '#4F5F48', mat: 'cloth', foil: 'gold', emb: 3, ep: 'f', bands: 'rules', w: 86, h: 0.95, art: 'moth',
+        ed: 'IV', group: 'Google Ads', cat: 'LIVE REPORT', year: '2026',
+        desc: 'PPC Assessment Looker Studio Report A focusing on conversion rate diagnostics with blended CVR properly calculated as SUM(conversions) / SUM(clicks).',
+        linkLabel: 'Open CVR Report ↗',
+        link: 'https://datastudio.google.com/reporting/758f1b6e-245c-4b86-8d64-12a302b5592f',
+        details: [
+          'Corrected blended CVR formula: SUM(conversions)/SUM(clicks)',
+          'Public unlisted viewer enabled with Auto date range',
+          'Underlying spreadsheet kept private per data-policy standards'
+        ]
+      },
+      {
+        spine: 'TRAILHAUS ROAS', col: '#284A99', mat: 'cloth', foil: 'silver', emb: 17, ep: 'f', bands: 'raised', w: 84, h: 0.99, art: 'glacier',
+        ed: 'V', group: 'Google Ads', cat: 'LIVE REPORT', year: '2026',
+        desc: 'PPC Assessment Looker Studio Report B designed for return-on-ad-spend diagnostics and campaign profitability checks.',
+        linkLabel: 'Open ROAS Report ↗',
+        link: 'https://datastudio.google.com/reporting/479420d0-bae3-45c8-887a-7e7c658e42d5',
+        details: [
+          'Dedicated ROAS and revenue breakdown view for Trailhaus PPC assessment',
+          'Structured to spotlight top-performing and inefficient spend segments'
+        ]
+      },
+      {
+        spine: 'OFFLINE OCT', col: '#C99A3B', mat: 'paper', foil: 'ink', emb: 10, ep: 'f', bands: 'rules', w: 82, h: 0.93, art: 'arch',
+        ed: 'VI', group: 'Tracking', cat: 'DATA MANAGER', year: '2026',
+        desc: 'Google Ads Offline Conversion Tracking pipeline linking qualified CRM-style leads via Data Manager with 4 mapped fields and daily scheduled sync.',
+        details: [
+          'Conversion Action: OCT_Qualified_Lead_Test (416-100-1252, Qualified lead)',
+          'Count: One · Use different values · 90-day click window · Data-driven attribution',
+          '4 fields mapped: Conversion_Time, Google_Click_ID, Conversion_Value, Conversion_Currency',
+          'Filtered on Lead_Status equals Qualified (daily 10–11 AM IST sync)'
+        ]
+      },
+      {
+        spine: 'META CAPI QA', col: '#6B2331', mat: 'cloth', foil: 'gold', emb: 11, ep: 'p', bands: 'raised', w: 84, h: 0.96, art: 'lighthouse',
+        ed: 'VII', group: 'Meta Ads', cat: 'DEDUP QA', year: '2026',
+        desc: 'Live Events Manager QA verifying 42 funnel events, 100% Event ID coverage, 100% Value coverage, and active Conversions API business connection.',
+        details: [
+          'Meta Pixel ID: 1783756470010717 (VayuTime Watches Demo)',
+          '42 events verified: PageView, View content, Add to cart, Initiate checkout, Purchase, Lead',
+          'Event ID coverage: 100% · Value coverage: 100%',
+          'Conversions API with Meta: Business connected'
+        ]
+      },
+      {
+        spine: 'SHOPIFY GA4', col: '#1E5A3F', mat: 'cloth', foil: 'gold', emb: 31, ep: 'f', bands: 'rules', w: 80, h: 0.94, art: 'moth',
+        ed: 'VIII', group: 'Tracking', cat: 'E-COMMERCE', year: '2026',
+        desc: 'End-to-end e-commerce measurement connecting Shopify Custom Pixel checkout events through GTM into GA4 and Google Merchant Center Next.',
+        details: [
+          'Shopify Custom Pixel: 256377125',
+          'GTM Container: GTM-WPLXZ5WH (v6)',
+          'GA4 Property: G-9NR1TY0CD2',
+          'Google Merchant Center Next: 5936895067 · 4/4 QA passed'
+        ]
+      },
+      {
+        spine: 'SEARCH ADS', col: '#1C1C1F', mat: 'cloth', foil: 'gold', emb: 2, ep: 'f', bands: 'rules', w: 82, h: 1.00, art: 'moth',
+        ed: 'IX', group: 'Google Ads', cat: 'CERTIFIED', year: '2026',
+        desc: 'High-intent search campaign architecture covering exact/phrase match discipline, search term audits, negative keyword lists, and responsive search ads.',
+        details: [
+          'Certified: Google Ads Search Certification (Google Skillshop)',
+          'Structured inside Nike Demo (416-100-1252) at ₹0 live spend',
+          'Hands-on production execution across LTIMindtree accounts'
+        ]
+      },
+      {
+        spine: 'PMAX & SHOP', col: '#9C4A27', mat: 'cloth', foil: 'cream', emb: 25, ep: 'p', bands: 'none', w: 80, h: 0.95, art: 'arch',
+        ed: 'X', group: 'Google Ads', cat: 'SHOPPING', year: '2026',
+        desc: 'Performance Max and Standard Shopping campaigns paired with Google Merchant Center feed optimization and SKU-level profit tier analysis.',
+        details: [
+          'GMC Next ID: 5936895067',
+          'Tier segmentation: BestSeller, HighMargin, Standard, ZombieTest',
+          'Built across 8 paused campaigns covering all 7 Google Ads formats'
+        ]
+      },
+      {
+        spine: 'YOUTUBE & DG', col: '#E6DCC5', mat: 'paper', foil: 'cobalt', emb: 9, ep: 'f', bands: 'rules', w: 74, h: 0.90, art: 'moth',
+        ed: 'XI', group: 'Google Ads', cat: 'VIDEO ADS', year: '2026',
+        desc: 'YouTube Video Action and Demand Gen campaign structures configured for upper- and mid-funnel audience expansion.',
+        details: [
+          'Part of 7/7 Google Ads campaign formats inside 416-100-1252',
+          'Audience signal structuring and placement exclusion awareness'
+        ]
+      },
+      {
+        spine: 'META ODAX', col: '#33465D', mat: 'cloth', foil: 'gold', emb: 18, ep: 'f', bands: 'rules', w: 84, h: 0.97, art: 'glacier',
+        ed: 'XII', group: 'Meta Ads', cat: '5/5 MODULES', year: '2026',
+        desc: 'Full Meta Business Manager practice across ODAX objectives, ABO vs. CBO budget testing, Advantage+ Shopping, and retargeting structures.',
+        details: [
+          'Business Manager ID: 1504548435125719',
+          'Ad Account: VayuTime Demo Ads (1167663266174742, ₹0 spend)',
+          'All 5/5 core Meta Ads modules completed'
+        ]
+      },
+      {
+        spine: 'CATALOG DPA', col: '#26272B', mat: 'cloth', foil: 'gold', emb: 19, ep: 'p', bands: 'raised', w: 78, h: 0.92, art: 'arch',
+        ed: 'XIII', group: 'Meta Ads', cat: 'COMMERCE', year: '2026',
+        desc: 'Product catalog setup with 16 products and 27 variants supporting Dynamic Product Ads (DPA) and Advantage+ catalog sales.',
+        details: [
+          '16 products · 27 variants mapped cleanly to Meta Pixel events',
+          'Configured for view_item, add_to_cart, and purchase matching'
+        ]
+      },
+      {
+        spine: 'SMILECARE LAB', col: '#1F5B57', mat: 'cloth', foil: 'gold', emb: 15, ep: 'p', bands: 'raised', w: 82, h: 0.98, art: 'lighthouse',
+        ed: 'XIV', group: 'Meta Ads', cat: 'LEAD GEN', year: '2026',
+        desc: 'Local healthcare lead-generation tracking and campaign blueprint featuring hidden utm_*, gclid, fbclid, and event_id DataLayer hooks.',
+        details: [
+          '5-ad-set ABO Meta Ads structure (WhatsApp, Messenger, IG Reels/Stories, Instant Form, Website Leads)',
+          'Paired with local Google Search and OCT qualification architecture'
+        ]
+      },
+      {
+        spine: 'LINKEDIN TAG', col: '#1E3160', mat: 'cloth', foil: 'silver', emb: 23, ep: 'f', bands: 'rules', w: 80, h: 0.93, art: 'glacier',
+        ed: 'XV', group: 'LinkedIn Ads', cat: 'INSIGHT TAG', year: '2026',
+        desc: 'B2B Insight Tag implementation through a dedicated GTM container with custom event conversion tracking and retargeting audiences.',
+        details: [
+          'Dedicated container: GTM-K8PSGC8H',
+          'Partner ID: 11624545 · Conversion ID: 33920721',
+          '2 retargeting audiences built for CloudFlow Analytics (USD)'
+        ]
+      },
+      {
+        spine: 'DISPLAY & APP', col: '#E8DFCA', mat: 'paper', foil: 'ink', emb: 26, ep: 'f', bands: 'rules', w: 74, h: 0.89, art: 'arch',
+        ed: 'XVI', group: 'Google Ads', cat: 'MULTI-FORMAT', year: '2026',
+        desc: 'Google Display remarketing and App Install campaign structures completing the full 7/7 campaign type matrix.',
+        details: [
+          '8 paused demo campaigns spanning Search, PMax, Shopping, Display, YouTube, Demand Gen & App',
+          'Zero live spend safety maintained across practice accounts'
+        ]
+      },
+      {
+        spine: 'UTM & CLICK ID', col: '#B0532E', mat: 'cloth', foil: 'cream', emb: 16, ep: 'f', bands: 'rules', w: 76, h: 0.91, art: 'arch',
+        ed: 'XVII', group: 'Tracking', cat: 'ATTRIBUTION', year: '2026',
+        desc: 'Persistent capture of utm_*, gclid, fbclid, and unique event_id keys from ad click through thank-you page and CRM offline sync.',
+        details: [
+          'Standardized UTM naming conventions across Google, Meta & LinkedIn',
+          'Session-safe click ID persistence for offline conversion matching'
+        ]
+      },
+      {
+        spine: 'GTM HYGIENE', col: '#1B1B1E', mat: 'cloth', foil: 'gold', emb: 30, ep: 'f', bands: 'raised', w: 86, h: 0.97, art: 'glacier',
+        ed: 'XVIII', group: 'Tracking', cat: 'CONTAINERS', year: '2026',
+        desc: 'Clean separation of brand and platform containers using custom event triggers, data layer variables, and Tag Assistant QA.',
+        details: [
+          'GTM-WPLXZ5WH (E-Commerce GA4 + Google Ads)',
+          'GTM-K8PSGC8H (CloudFlow LinkedIn B2B USD)'
+        ]
+      },
+      {
+        spine: 'LOOKER STUDIO', col: '#D2A441', mat: 'paper', foil: 'ink', emb: 4, ep: 'f', bands: 'rules', w: 76, h: 0.92, art: 'moth',
+        ed: 'XIX', group: 'Tracking', cat: 'REPORTING', year: '2026',
+        desc: '4 live Looker Studio dashboards translating ad spend, leads, purchases, and pipeline value into executive-ready views with private data sources.',
+        details: [
+          'VayuTime Watches E-Commerce PPC Report (2 pages)',
+          'CloudFlow Analytics 90-Day Multi-Channel Report',
+          'Trailhaus PPC Assessment Report A (CVR) & Report B (ROAS)'
+        ]
+      },
+      {
+        spine: 'BUDGET PACING', col: '#A92F27', mat: 'cloth', foil: 'gold', emb: 20, ep: 'p', bands: 'rules', w: 82, h: 0.95, art: 'lighthouse',
+        ed: 'XX', group: 'Google Ads', cat: 'OPERATIONS', year: '2026',
+        desc: 'Daily and monthly spend pacing, bid adjustments, anomaly checks, and campaign hygiene checklists refined over 4+ years.',
+        details: [
+          'Proactive overspend/underspend monitoring across active campaigns',
+          'Search term pruning and conversion tracking health checks'
+        ]
+      },
+      {
+        spine: 'B.TECH CSE', col: '#E4DAC2', mat: 'paper', foil: 'ink', emb: 13, ep: 'f', bands: 'raised', w: 78, h: 0.94, art: 'arch',
+        ed: 'XXI', group: 'Tracking', cat: 'EDUCATION', year: '2017–21',
+        desc: 'Bachelor of Technology in Computer Science & Engineering from KORM College of Engineering — supporting technical GTM, DataLayer, and attribution work.',
+        details: [
+          'Degree: B.Tech in Computer Science & Engineering (2017–2021)',
+          'Institution: KORM College of Engineering'
+        ]
+      },
+      {
+        spine: 'SKILLSHOP', col: '#2A4C9E', mat: 'cloth', foil: 'cream', emb: 1, ep: 'f', bands: 'rules', w: 82, h: 0.97, art: 'glacier',
+        ed: 'XXII', group: 'Google Ads', cat: 'CERTIFICATION', year: 'VERIFIED',
+        desc: 'Google Ads Search Certification earned via Google Skillshop, grounding best-practice campaign structure and Smart Bidding.',
+        details: [
+          'Credential: Google Ads Search Certification',
+          'Issuer: Google Skillshop'
+        ]
+      },
+      {
+        spine: 'LANGUAGES', col: '#285E3A', mat: 'cloth', foil: 'gold', emb: 22, ep: 'f', bands: 'raised', w: 76, h: 0.92, art: 'moth',
+        ed: 'XXIII', group: 'Google Ads', cat: 'PROFILE', year: 'INDIA',
+        desc: 'Based in Hyderabad, Telangana, India. Fluent in English, Hindi, and Telugu for cross-regional stakeholder and client communication.',
+        details: [
+          'Location: Hyderabad, Telangana, India',
+          'Languages: English, Hindi, Telugu'
+        ]
+      },
+      {
+        spine: 'CONTACT HARI', col: '#6E2432', mat: 'cloth', foil: 'gold', emb: 24, ep: 'p', bands: 'rules', w: 86, h: 0.96, art: 'arch',
+        ed: 'XXIV', group: 'Tracking', cat: 'CONNECT', year: 'OPEN',
+        desc: 'Reach M.K. Hari Saran directly for Paid Media, Google Ads, Meta Ads, LinkedIn Ads, or conversion tracking opportunities.',
+        linkLabel: 'Send Email ↗',
+        link: 'mailto:sharan25121999@gmail.com',
+        details: [
+          'Email: sharan25121999@gmail.com',
+          'Phone: +91-8897267589',
+          'Location: Hyderabad, Telangana, India'
+        ]
+      }
+    ];
+
+    const FOILS = {
+      gold:   { stops: ['#6E5020', '#D9B866', '#F6E4A6', '#A8823A', '#E9CF86', '#7C5C26'], shine: 1 },
+      silver: { stops: ['#7D8286', '#D9DCDB', '#FFFFFF', '#A9AEB0', '#ECEDEA', '#80858A'], shine: 1 },
+      cream:  { stops: ['#E9DCC0', '#F5EBD6', '#EEE1C6', '#F7EEDC', '#E6D7B8', '#F2E6CD'], shine: 0.35 },
+      ink:    { stops: ['#1F1B16', '#2A241D', '#1D1914', '#28221B', '#1F1B16', '#231E18'], shine: 0 },
+      cobalt: { stops: ['#203B8E', '#2A48A3', '#22409A', '#2D4DAA', '#213E93', '#2846A0'], shine: 0 }
+    };
+
+    const COVER_INK = {
+      lighthouse: '#BF3826',
+      glacier: '#1F3F86',
+      moth: '#2B3426',
+      arch: '#9C4F2B'
+    };
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp((x - e0) / (e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const hexToRgb = (hex) => {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase())
+      .replace(/\bPpc\b/g, 'PPC')
+      .replace(/\bB2b\b/g, 'B2B')
+      .replace(/\bCvr\b/g, 'CVR')
+      .replace(/\bRoas\b/g, 'ROAS')
+      .replace(/\bOct\b/g, 'OCT')
+      .replace(/\bCapi\b/g, 'CAPI')
+      .replace(/\bQa\b/g, 'QA')
+      .replace(/\bGa4\b/g, 'GA4')
+      .replace(/\bGtm\b/g, 'GTM')
+      .replace(/\bDpa\b/g, 'DPA')
+      .replace(/\bOdax\b/g, 'ODAX')
+      .replace(/\bUtm\b/g, 'UTM')
+      .replace(/\bPmax\b/g, 'PMax')
+      .replace(/\bDg\b/g, 'DG')
+      .replace(/\bCse\b/g, 'CSE')
+      .replace(/\bLtimindtree\b/g, 'LTIMindtree')
+      .replace(/\bVayutime\b/g, 'VayuTime')
+      .replace(/\bCloudflow\b/g, 'CloudFlow')
+      .replace(/\bSmilecare\b/g, 'SmileCare');
+
+    function rng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const SZ = 256;
+    function valueNoise(cell, seed) {
+      const r = rng(seed);
+      const grid = new Float32Array(cell * cell);
+      for (let i = 0; i < grid.length; i++) grid[i] = r();
+      const out = new Float32Array(SZ * SZ);
+      for (let y = 0; y < SZ; y++) {
+        const gy = (y / SZ) * cell;
+        const y0 = Math.floor(gy) % cell;
+        const y1 = (y0 + 1) % cell;
+        const fy = gy - Math.floor(gy);
+        const sy = fy * fy * (3 - 2 * fy);
+        for (let x = 0; x < SZ; x++) {
+          const gx = (x / SZ) * cell;
+          const x0 = Math.floor(gx) % cell;
+          const x1 = (x0 + 1) % cell;
+          const fx = gx - Math.floor(gx);
+          const sx = fx * fx * (3 - 2 * fx);
+          const a = grid[y0 * cell + x0];
+          const b = grid[y0 * cell + x1];
+          const c = grid[y1 * cell + x0];
+          const d = grid[y1 * cell + x1];
+          out[y * SZ + x] = (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy;
+        }
+      }
+      return out;
+    }
+
+    function fbm(baseCell, octaves, seed) {
+      const out = new Float32Array(SZ * SZ);
+      let amp = 1, norm = 0;
+      for (let o = 0; o < octaves; o++) {
+        const n = valueNoise(Math.min(SZ, baseCell * (1 << o)), seed + o * 17);
+        for (let i = 0; i < SZ * SZ; i++) out[i] += n[i] * amp;
+        norm += amp;
+        amp *= 0.5;
+      }
+      for (let i = 0; i < SZ * SZ; i++) out[i] /= norm;
+      return out;
+    }
+
+    const NM = fbm(8, 3, 31);
+    const NL = fbm(64, 4, 57);
+    const thrRng = rng(99);
+    const THR = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) THR[i] = thrRng();
+    const jr = rng(131);
+    const JITTER = new Float32Array(SZ * SZ);
+    for (let i = 0; i < SZ * SZ; i++) JITTER[i] = jr();
+
+    const ASSETS = {
+      emblems: null,
+      cover_lighthouse: null,
+      cover_glacier: null,
+      cover_moth: null,
+      cover_arch: null
+    };
+
+    function loadImg(name) {
+      return new Promise((resolve) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = CDN + name;
+      });
+    }
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let DPR = Math.min(window.devicePixelRatio || 1, 2);
+    let Hmax = 0, u = 1, groundY = 0, camY = 0;
+    let activeCat = 'All';
+
+    let bookNodes = [];
+    let activePull = INITIAL_BOOK;
+    let detailBook = INITIAL_BOOK;
+    let detailOpen = false;
+
+    const springs = {
+      pull: BOOKS.map((_, i) => ({ x: i === INITIAL_BOOK ? 1 : 0, v: 0 })),
+      anchorX: { x: 0, v: 0 },
+      glide: { x: 0, v: 0 },
+      det: { x: 0, v: 0 }
+    };
+
+    const stage = document.getElementById('stage');
+    const shelfShadow = document.getElementById('shelfShadow');
+    const activeRectShadow = document.getElementById('activeRectShadow');
+    const activeContactShadow = document.getElementById('activeContactShadow');
+    const bookCaption = document.getElementById('bookCaption');
+    const backBtn = document.getElementById('backBtn');
+    const filterPills = document.getElementById('filterPills');
+    const unfoldSheet = document.getElementById('unfoldSheet');
+    const unfoldSheetShade = document.getElementById('unfoldSheetShade');
+    const spread = document.getElementById('spread');
+    const spreadCol = document.getElementById('spreadCol');
+    const spreadMeta = document.getElementById('spreadMeta');
+    const spreadTitle = document.getElementById('spreadTitle');
+    const spreadDesc = document.getElementById('spreadDesc');
+    const spreadActions = document.getElementById('spreadActions');
+    const readStoryBtn = document.getElementById('readStoryBtn');
+    const liveLinkBtn = document.getElementById('liveLinkBtn');
+    const nextBookBtn = document.getElementById('nextBookBtn');
+    const storyModal = document.getElementById('storyModal');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalBullets = document.getElementById('modalBullets');
+    const modalExtLink = document.getElementById('modalExtLink');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function computeMetrics() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      groundY = Math.round(H * 0.845);
+      Hmax = Math.min(H * 0.62, W * 0.42);
+      u = Hmax / 580;
+      camY = groundY - Hmax - Math.max(90, H * 0.13);
+      shelfShadow.style.top = groundY + 'px';
+    }
+
+    function createFoilGrad(ctx, key, x0, y0, x1, y1) {
+      const f = FOILS[key] || FOILS.gold;
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      f.stops.forEach((c, idx) => g.addColorStop(idx / (f.stops.length - 1), c));
+      return g;
+    }
+
+    function paintSpine(b, idx, T, hh) {
+      const cw = Math.max(1, Math.round(T * DPR));
+      const ch = Math.max(1, Math.round(hh * DPR));
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+
+      const fCanvas = document.createElement('canvas');
+      fCanvas.width = cw;
+      fCanvas.height = ch;
+      const fctx = fCanvas.getContext('2d');
+      fctx.save();
+      fctx.scale(DPR, DPR);
+
+      const bandY1 = hh * 0.045;
+      const bandY2 = hh * 0.835;
+      const padX = T * 0.12;
+      const ruleW = T * 0.76;
+
+      function drawRules(y) {
+        if (b.bands === 'none') return;
+        fctx.fillStyle = '#FFFFFF';
+        if (b.bands === 'raised') {
+          fctx.fillRect(0, y, T, Math.max(1.2, 2.2 * u));
+          fctx.fillRect(0, y + 4.4 * u, T, Math.max(1.0, 1.4 * u));
+        } else {
+          fctx.fillRect(padX, y, ruleW, Math.max(0.8, 1.1 * u));
+          fctx.fillRect(padX, y + 3.2 * u, ruleW, Math.max(0.6, 0.7 * u));
+        }
+      }
+
+      drawRules(bandY1);
+
+      const embSize = Math.min(T * 0.60, 54 * u);
+      const embX = (T - embSize) / 2;
+      const embY = bandY1 + 16 * u;
+      if (b.ep === 'p') {
+        const rad = embSize * 0.08;
+        fctx.fillStyle = '#FFFFFF';
+        fctx.beginPath();
+        fctx.moveTo(embX + rad, embY);
+        fctx.lineTo(embX + embSize - rad, embY);
+        fctx.quadraticCurveTo(embX + embSize, embY, embX + embSize, embY + rad);
+        fctx.lineTo(embX + embSize, embY + embSize - rad);
+        fctx.quadraticCurveTo(embX + embSize, embY + embSize, embX + embSize - rad, embY + embSize);
+        fctx.lineTo(embX + rad, embY + embSize);
+        fctx.quadraticCurveTo(embX, embY + embSize, embX, embY + embSize - rad);
+        fctx.lineTo(embX, embY + rad);
+        fctx.quadraticCurveTo(embX, embY, embX + rad, embY);
+        fctx.closePath();
+        fctx.fill();
+        if (ASSETS.emblems) {
+          const inset = embSize * 0.15;
+          const col = b.emb % 8;
+          const row = Math.floor(b.emb / 8);
+          fctx.save();
+          fctx.globalCompositeOperation = 'destination-out';
+          fctx.drawImage(ASSETS.emblems, col * 192, row * 192, 192, 192, embX + inset, embY + inset, embSize - inset * 2, embSize - inset * 2);
+          fctx.restore();
+        }
+      } else if (ASSETS.emblems) {
+        const col = b.emb % 8;
+        const row = Math.floor(b.emb / 8);
+        const tmp = document.createElement('canvas');
+        tmp.width = Math.max(2, Math.round(embSize * DPR));
+        tmp.height = Math.max(2, Math.round(embSize * DPR));
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(ASSETS.emblems, col * 192, row * 192, 192, 192, 0, 0, tmp.width, tmp.height);
+        tctx.globalCompositeOperation = 'source-in';
+        tctx.fillStyle = '#FFFFFF';
+        tctx.fillRect(0, 0, tmp.width, tmp.height);
+        fctx.drawImage(tmp, embX, embY, embSize, embSize);
+      }
+
+      const divY = embY + embSize + 12 * u;
+      if (b.bands === 'raised') {
+        fctx.fillStyle = '#FFFFFF';
+        fctx.fillRect(0, divY, T, Math.max(1.2, 2.0 * u));
+      } else if (b.bands !== 'none') {
+        fctx.fillStyle = '#FFFFFF';
+        fctx.fillRect(T * 0.30, divY, T * 0.40, Math.max(0.7, 0.9 * u));
+      }
+
+      const titleTop = divY + 20 * u;
+      const titleBot = bandY2 - 18 * u;
+      const availLen = Math.max(40, titleBot - titleTop);
+      let fontSize = Math.min(T * 0.64, 58 * u);
+      fctx.textBaseline = 'middle';
+      fctx.textAlign = 'center';
+      fctx.font = `700 ${fontSize}px 'Cormorant Garamond', Georgia, serif`;
+      let tw = fctx.measureText(b.spine).width * 1.035;
+      if (tw * 0.5 > availLen) {
+        fontSize = fontSize * (availLen / (tw * 0.5));
+        fctx.font = `700 ${fontSize}px 'Cormorant Garamond', Georgia, serif`;
+        tw = fctx.measureText(b.spine).width * 1.035;
+      }
+      const scaleX = clamp(availLen / Math.max(1, tw), 0.50, 0.86);
+
+      fctx.save();
+      fctx.translate(T / 2, (titleTop + titleBot) / 2);
+      fctx.rotate(Math.PI / 2);
+      fctx.scale(scaleX, 1);
+      fctx.fillStyle = '#FFFFFF';
+      fctx.fillText(b.spine, 0, 0);
+      fctx.restore();
+
+      drawRules(bandY2);
+
+      const boxW = Math.min(T * 0.62, 46 * u);
+      const boxH = 17 * u;
+      const boxX = (T - boxW) / 2;
+      const boxY = hh - 22 * u - boxH;
+      fctx.strokeStyle = '#FFFFFF';
+      fctx.lineWidth = Math.max(0.7, 0.85 * u);
+      fctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      fctx.fillStyle = '#FFFFFF';
+      fctx.font = `600 ${Math.max(4.5, 6.0 * u)}px 'Inter', sans-serif`;
+      fctx.textAlign = 'center';
+      fctx.textBaseline = 'top';
+      fctx.fillText('HARI', T / 2, boxY + 2 * u);
+
+      fctx.font = `700 ${Math.max(7, 11.0 * u)}px 'Cormorant Garamond', Georgia, serif`;
+      fctx.textBaseline = 'bottom';
+      fctx.fillText(b.ed, T / 2, boxY + boxH - 1 * u);
+
+      fctx.restore();
+
+      let foilData;
+      try { foilData = fctx.getImageData(0, 0, cw, ch).data; } catch (e) { foilData = null; }
+
+      const fgCanvas = document.createElement('canvas');
+      fgCanvas.width = cw;
+      fgCanvas.height = ch;
+      const fgCtx = fgCanvas.getContext('2d');
+      fgCtx.fillStyle = createFoilGrad(fgCtx, b.foil, 0, 0, cw, ch);
+      fgCtx.fillRect(0, 0, cw, ch);
+      const fgData = fgCtx.getImageData(0, 0, cw, ch).data;
+
+      const img = ctx.createImageData(cw, ch);
+      const out = img.data;
+      const [br, bg, bb] = hexToRgb(b.col);
+      const isCloth = b.mat === 'cloth';
+      const shine = (FOILS[b.foil] || FOILS.gold).shine;
+      const wearStrength = 0.75 + (idx % 5) * 0.125;
+      const ox = (idx * 37) % SZ;
+      const oy = (idx * 73) % SZ;
+      const dprShift = Math.max(1, Math.round(DPR));
+
+      const rubR = isCloth ? (br + 214) * 0.5 : br * 0.78;
+      const rubG = isCloth ? (bg + 204) * 0.5 : bg * 0.76;
+      const rubB = isCloth ? (bb + 186) * 0.5 : bb * 0.72;
+
+      for (let y = 0; y < ch; y++) {
+        const ny = (y + oy) & 255;
+        const cssY = y / DPR;
+        const tailFade = cssY > hh - 14 ? 1 - 0.30 * smoothstep(hh - 14, hh, cssY) : 1;
+        const headEdge = cssY < 2.6 ? 1 + 0.16 * (1 - cssY / 2.6) : 1;
+        const headCap = (cssY >= 3 && cssY <= 6.5) ? 0.90 + 0.10 * Math.abs((cssY - 4.75) / 1.75) : 1;
+
+        for (let x = 0; x < cw; x++) {
+          const i = (y * cw + x) * 4;
+          const nx = (x + ox) & 255;
+          const ni = ny * SZ + nx;
+          const cssX = x / DPR;
+
+          const q = x / Math.max(1, cw - 1);
+          const round =
+            0.70 +
+            0.42 * Math.sin(Math.PI * Math.pow(q, 0.82)) +
+            0.10 * Math.exp(-Math.pow((q - 0.27) / 0.10, 2)) -
+            0.22 * Math.pow(Math.max(0, q - 0.75) / 0.25, 2);
+
+          let tex = 1;
+          if (isCloth) {
+            const tx = Math.floor(cssX / 1.12);
+            const ty = Math.floor(cssY / 1.12);
+            const checker = ((tx + ty) & 1) ? 1.0 : 0.70;
+            const thread = 0.88 + 0.24 * JITTER[ni];
+            tex = 1 + (checker * thread - 0.85) * 0.62;
+          } else {
+            tex = 1 + (JITTER[ni] - 0.5) * 0.10 + (NM[ni] - 0.5) * 0.12;
+          }
+
+          const mottle = 1 + (NL[ni] - 0.5) * 0.16;
+          let r = br * tex * mottle;
+          let g = bg * tex * mottle;
+          let bl = bb * tex * mottle;
+
+          if (foilData) {
+            const fa = foilData[i + 3] / 255;
+            const sx = Math.min(cw - 1, x + dprShift);
+            const sy = Math.min(ch - 1, y + dprShift);
+            const fadr = foilData[(sy * cw + sx) * 4 + 3] / 255;
+            if (fadr > fa) {
+              const deb = 1 - 0.30 * (fadr - fa);
+              r *= deb; g *= deb; bl *= deb;
+            }
+          }
+
+          const edgeDist = Math.min(cssX, T - cssX, cssY, hh - cssY);
+          const cornerDist = Math.min(
+            Math.hypot(cssX, cssY), Math.hypot(T - cssX, cssY),
+            Math.hypot(cssX, hh - cssY), Math.hypot(T - cssX, hh - cssY)
+          );
+          let wear = 0;
+          if (edgeDist < 2.8) wear = Math.max(wear, (1 - edgeDist / 2.8) * 0.52);
+          if (cornerDist < 10) wear = Math.max(wear, (1 - cornerDist / 10) * 0.44);
+          if (NM[ni] > 0.68) wear = Math.max(wear, (NM[ni] - 0.68) * 0.8);
+          wear = clamp(wear * wearStrength, 0, 0.72);
+
+          r = r + (rubR - r) * wear;
+          g = g + (rubG - g) * wear;
+          bl = bl + (rubB - bl) * wear;
+
+          if (foilData) {
+            let fa = foilData[i + 3] / 255;
+            if (fa > 0.02) {
+              const speck = THR[(y * 17 + x * 31 + idx * 13) & 1023] < 0.08 ? 0.35 : 1;
+              fa = fa * speck * (1 - wear * 0.55);
+              const fBright = tex * mottle * (1 + shine * 0.14 * (round - 0.85));
+              r = r * (1 - fa) + clamp(fgData[i] * fBright, 0, 255) * fa;
+              g = g * (1 - fa) + clamp(fgData[i + 1] * fBright, 0, 255) * fa;
+              bl = bl * (1 - fa) + clamp(fgData[i + 2] * fBright, 0, 255) * fa;
+            }
+          }
+
+          const shade = round * tailFade * headEdge * headCap;
+          out[i]     = clamp(r * shade, 0, 255);
+          out[i + 1] = clamp(g * shade, 0, 255);
+          out[i + 2] = clamp(bl * shade, 0, 255);
+          out[i + 3] = 255;
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+      canvas.style.borderRadius = '2.2px 2.2px 1.2px 1.2px';
+      return canvas;
+    }
+
+    function paintCover(b, idx, T, hh, D) {
+      const scale = 1.25 * DPR;
+      const cw = Math.max(2, Math.round(D * scale));
+      const ch = Math.max(2, Math.round(hh * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ECE4D1';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const stripW = Math.max(16 * u, T * 0.30);
+      const artImg = ASSETS['cover_' + b.art];
+      const ax = stripW + D * 0.085;
+      const aw = D - D * 0.075 - ax;
+      const ay = hh * 0.355;
+      const ah = hh * (0.88 - 0.355);
+
+      ctx.save();
+      ctx.scale(scale, scale);
+
+      if (artImg) {
+        const iw = artImg.naturalWidth || 1024;
+        const ih = artImg.naturalHeight || 1024;
+        const boxRatio = aw / ah;
+        const imgRatio = iw / ih;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (imgRatio > boxRatio) {
+          sw = ih * boxRatio;
+          sx = (iw - sw) / 2;
+        } else {
+          sh = iw / boxRatio;
+          sy = (ih - sh) / 2;
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.drawImage(artImg, sx, sy, sw, sh, ax, ay, aw, ah);
+        ctx.restore();
+      } else {
+        ctx.strokeStyle = COVER_INK[b.art] || '#2B3426';
+        ctx.globalAlpha = 0.25;
+        ctx.strokeRect(ax, ay, aw, ah);
+        ctx.globalAlpha = 1;
+      }
+
+      const ink = COVER_INK[b.art] || '#1F1B16';
+      ctx.fillStyle = ink;
+      const words = b.spine.split(' ');
+      const lastWord = words.length > 1 ? words.pop() : '';
+      const lines = words.length ? [words.join(' '), ...(lastWord ? [lastWord] : [])] : [lastWord];
+      let fs = D * 0.145;
+      ctx.font = `700 ${fs}px 'Cormorant Garamond', Georgia, serif`;
+      lines.forEach((ln) => {
+        const lw = ctx.measureText(ln).width * 1.02;
+        if (lw > aw) fs = Math.min(fs, fs * (aw / lw));
+      });
+      ctx.font = `700 ${fs}px 'Cormorant Garamond', Georgia, serif`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      const lh = fs * 0.90;
+      const bottomY = ay - hh * 0.045;
+      lines.slice().reverse().forEach((ln, li) => {
+        ctx.fillText(ln, ax, bottomY - li * lh);
+      });
+
+      ctx.fillRect(ax, hh * 0.058, 28 * u, Math.max(0.9, 1.3 * u));
+
+      ctx.fillStyle = 'rgba(40,32,24,0.55)';
+      ctx.font = `500 ${Math.max(5.5, 7.2 * u)}px 'JetBrains Mono', monospace`;
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(`HARI SARAN · VOL. ${b.ed}`, ax, hh * 0.952);
+
+      ctx.fillStyle = b.col;
+      ctx.fillRect(0, 0, stripW, hh);
+
+      ctx.restore();
+
+      const img = ctx.getImageData(0, 0, cw, ch);
+      const out = img.data;
+      const ox = (idx * 53) & 255;
+      const oy = (idx * 29) & 255;
+
+      for (let y = 0; y < ch; y++) {
+        const cssY = y / scale;
+        const ny = (y + oy) & 255;
+        const yFrac = y / ch;
+        for (let x = 0; x < cw; x++) {
+          const i = (y * cw + x) * 4;
+          const cssX = x / scale;
+          const nx = (x + ox) & 255;
+          const ni = ny * SZ + nx;
+          const xFrac = x / cw;
+
+          let r = out[i], g = out[i + 1], bl = out[i + 2];
+          if (cssX < stripW) {
+            const tx = Math.floor(cssX / 1.12);
+            const ty = Math.floor(cssY / 1.12);
+            const weave = ((tx + ty) & 1) ? 1.0 : 0.72;
+            const mod = (1 + (weave - 0.86) * 0.45) * (1 + (NL[ni] - 0.5) * 0.12);
+            r *= mod; g *= mod; bl *= mod;
+            if (cssX > stripW - 3.5) {
+              const lip = 1 + 0.08 * (1 - (stripW - cssX) / 3.5);
+              r *= lip; g *= lip; bl *= lip;
+            }
+          } else {
+            const grain = 1 + (JITTER[ni] - 0.5) * 0.055 + (NL[ni] - 0.5) * 0.06;
+            r *= grain; g *= grain; bl *= grain;
+            const dx = cssX - stripW;
+            if (dx >= 4.2 && dx <= 7.0) {
+              const t = (dx - 4.2) / 2.8;
+              const groove = t < 0.5 ? 0.80 + 0.20 * (t * 2) : 1.0 + 0.05 * (1 - (t - 0.5) * 2);
+              r *= groove; g *= groove; bl *= groove;
+            }
+            if (dx < 2.2) {
+              const sh = 0.86 + 0.14 * (dx / 2.2);
+              r *= sh; g *= sh; bl *= sh;
+            }
+          }
+
+          const light = 1.035 - 0.07 * (0.55 * xFrac + 0.45 * yFrac);
+          r *= light; g *= light; bl *= light;
+
+          const edgeD = Math.min(D - cssX, cssY, hh - cssY);
+          if (edgeD < 1.6) {
+            r += 14; g += 12; bl += 8;
+          } else if (edgeD < 12) {
+            const yf = (1 - edgeD / 12) * 0.06;
+            r -= yf * 12; g -= yf * 20; bl -= yf * 36;
+          }
+
+          const cD = Math.min(Math.hypot(D - cssX, cssY), Math.hypot(D - cssX, hh - cssY));
+          if (cD < 14) {
+            const rw = (1 - cD / 14) * 0.35;
+            r = r + (196 - r) * rw;
+            g = g + (186 - g) * rw;
+            bl = bl + (168 - bl) * rw;
+          }
+
+          out[i]     = clamp(r, 0, 255);
+          out[i + 1] = clamp(g, 0, 255);
+          out[i + 2] = clamp(bl, 0, 255);
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+      return canvas;
+    }
+
+    function buildShelf() {
+      stage.innerHTML = '';
+      bookNodes = BOOKS.map((b, idx) => {
+        const T = Math.round(b.w * u);
+        const hh = Math.round(Hmax * b.h);
+        const D = Math.round(hh * 0.665);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'book-wrap';
+        wrap.style.width = T + 'px';
+        wrap.style.height = hh + 'px';
+        wrap.style.perspectiveOrigin = `50% ${camY - (groundY - hh)}px`;
+
+        const box = document.createElement('div');
+        box.className = 'book-box';
+        box.style.transformOrigin = `${T / 2}px ${hh / 2}px ${-D / 2}px`;
+
+        const spineEl = document.createElement('div');
+        spineEl.className = 'face face-spine';
+        spineEl.style.width = T + 'px';
+        spineEl.style.height = hh + 'px';
+        spineEl.appendChild(paintSpine(b, idx, T, hh));
+        box.appendChild(spineEl);
+
+        const headEl = document.createElement('div');
+        headEl.className = 'face face-head';
+        headEl.style.width = T + 'px';
+        headEl.style.height = D + 'px';
+        headEl.style.top = -D + 'px';
+        headEl.style.background = `linear-gradient(to right, ${b.col} 0 4px, #EEE6D4 4px, #CFC4AC ${T - 4}px, ${b.col} ${T - 4}px)`;
+        headEl.style.boxShadow = 'inset 0 0 0 1px rgba(42,32,22,0.12)';
+        box.appendChild(headEl);
+
+        const foreEl = document.createElement('div');
+        foreEl.className = 'face face-fore';
+        foreEl.style.width = T + 'px';
+        foreEl.style.height = hh + 'px';
+        foreEl.style.transform = `translateZ(${-D}px) rotateY(180deg)`;
+        foreEl.style.background = 'repeating-linear-gradient(to right, #F3ECDD 0px, #F3ECDD 1px, #DCD1BA 1px, #DCD1BA 2px)';
+        box.appendChild(foreEl);
+
+        const coverEl = document.createElement('div');
+        coverEl.className = 'face face-cover';
+        coverEl.style.left = T + 'px';
+        coverEl.style.width = D + 'px';
+        coverEl.style.height = hh + 'px';
+        box.appendChild(coverEl);
+
+        wrap.appendChild(box);
+        stage.appendChild(wrap);
+
+        const node = { b, idx, T, hh, D, wrap, box, coverEl, coverPainted: false, lastX: 0 };
+
+        wrap.addEventListener('pointerenter', () => {
+          if (springs.det.x > 0.4) return;
+          if (activePull !== idx) {
+            springs.anchorX.x = node.lastX + node.T / 2;
+            springs.anchorX.v = 0;
+            activePull = idx;
+            ensureCover(node);
+          }
+        });
+
+        wrap.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (springs.det.x > 0.4) return;
+          openDetail(idx);
+        });
+
+        return node;
+      });
+
+      ensureCover(bookNodes[0]);
+      ensureCover(bookNodes[1]);
+      ensureCover(bookNodes[2]);
+      const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 16));
+      let nextLazy = 0;
+      function paintNextLazy() {
+        while (nextLazy < bookNodes.length && bookNodes[nextLazy].coverPainted) nextLazy++;
+        if (nextLazy < bookNodes.length) {
+          ensureCover(bookNodes[nextLazy++]);
+          schedule(paintNextLazy);
+        }
+      }
+      schedule(paintNextLazy);
+
+      springs.anchorX.x = W / 2;
+      applyFilter();
+    }
+
+    function ensureCover(node) {
+      if (!node || node.coverPainted) return;
+      node.coverEl.innerHTML = '';
+      node.coverEl.appendChild(paintCover(node.b, node.idx, node.T, node.hh, node.D));
+      node.coverPainted = true;
+    }
+
+    function applyFilter() {
+      let firstMatch = -1;
+      bookNodes.forEach((node, i) => {
+        const match = activeCat === 'All' || node.b.group === activeCat;
+        node.wrap.classList.toggle('dimmed', !match);
+        if (match && firstMatch === -1) firstMatch = i;
+      });
+      if (activeCat !== 'All' && firstMatch !== -1 && BOOKS[activePull].group !== activeCat) {
+        activePull = firstMatch;
+        ensureCover(bookNodes[firstMatch]);
+      }
+    }
+
+    function fillSpread(idx) {
+      const b = BOOKS[idx];
+      spreadMeta.textContent = `VOLUME ${b.ed} · ${b.group.toUpperCase()} · ${b.cat}`;
+      spreadTitle.textContent = titleCase(b.spine);
+      spreadDesc.textContent = b.desc;
+      if (b.link) {
+        liveLinkBtn.style.display = 'inline-flex';
+        liveLinkBtn.href = b.link;
+        liveLinkBtn.textContent = b.linkLabel || 'Open Report ↗';
+      } else {
+        liveLinkBtn.style.display = 'none';
+      }
+    }
+
+    function openDetail(idx) {
+      detailBook = idx;
+      activePull = idx;
+      detailOpen = true;
+      ensureCover(bookNodes[idx]);
+      fillSpread(idx);
+      spread.setAttribute('aria-hidden', 'false');
+      spreadCol.classList.add('interactive');
+    }
+
+    function closeDetail() {
+      detailOpen = false;
+      spread.setAttribute('aria-hidden', 'true');
+      spreadCol.classList.remove('interactive');
+    }
+
+    function projectWidth(node, rotDeg, tz, persp) {
+      const rad = (rotDeg * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const cx = node.T / 2;
+      const cz = -node.D / 2;
+      const corners = [[0, 0], [node.T, 0], [node.T, -node.D]];
+      let minX = Infinity, maxX = -Infinity;
+      for (const [lx, lz] of corners) {
+        const rx = (lx - cx) * cos + (lz - cz) * sin;
+        const rz = -(lx - cx) * sin + (lz - cz) * cos + cz + tz;
+        const s = persp / Math.max(80, persp - rz);
+        const px = cx + rx * s;
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+      }
+      return Math.max(node.T, maxX - minX);
+    }
+
+    function renderFrame(state) {
+      const { pullArr, anchorX, det, glide, sheet, sheetFade, zoom, copy } = state;
+
+      filterPills.style.opacity = String(1 - smoothstep(0, 0.34, det));
+      backBtn.style.opacity = String(smoothstep(0.35, 0.85, det));
+      backBtn.style.pointerEvents = det > 0.5 ? 'auto' : 'none';
+
+      const slots = bookNodes.map((node, i) => {
+        const e = clamp(pullArr[i] || 0, 0, 1);
+        const persp = (4200 - 2350 * smoothstep(0, 0.6, e)) * u;
+        const tz = (node.D / 2 - 0.45 * node.T + 28 * u) * smoothstep(0, 0.7, e);
+        const pw = e > 0.001 ? projectWidth(node, -(90 + PHI) * e, tz, persp) : node.T;
+        return pw + 32 * u * e;
+      });
+      const rowW = slots.reduce((a, b) => a + b, 0);
+
+      const anchorIdx = detailOpen || det > 0.01 ? detailBook : activePull;
+      let cursor = 0;
+      const centers = slots.map((sw) => {
+        const c = cursor + sw / 2;
+        cursor += sw;
+        return c;
+      });
+      const shift = anchorX - (centers[anchorIdx] || 0);
+
+      const shelfFade = 1 - smoothstep(0.30, 0.80, det);
+      const scaleAll = 1 + 0.62 * Math.pow(zoom, 1.7);
+      stage.style.transform = zoom > 0.001 ? `scale(${scaleAll.toFixed(4)})` : 'none';
+      shelfShadow.style.opacity = String(shelfFade);
+
+      let captionNode = null;
+      let captionX = 0;
+      let captionE = 0;
+
+      bookNodes.forEach((node, i) => {
+        const e = clamp(pullArr[i] || 0, 0, 1);
+        const isHeroDetail = i === detailBook && (det > 0.001 || glide > 0.001);
+
+        let cx = centers[i] + shift;
+        while (cx < -rowW / 2 + W / 2) cx += rowW;
+        while (cx > rowW / 2 + W / 2) cx -= rowW;
+        let x = cx - node.T / 2;
+        if (e < 0.002) x = Math.round(x * DPR) / DPR;
+        node.lastX = x;
+
+        const baseTop = groundY - node.hh;
+        const lift = -11 * u * Math.sin(Math.PI * e) * (1 - 0.4 * e);
+        let y = baseTop + lift;
+        let sc = 1;
+        let rotY = -(90 + PHI) * e;
+        let persp = (4200 - 2350 * smoothstep(0, 0.6, e)) * u;
+        let perspOriginY = camY - baseTop;
+        let tz = (node.D / 2 - 0.45 * node.T + 28 * u) * smoothstep(0, 0.7, e);
+
+        if (isHeroDetail) {
+          const tx = 0.695 * W - node.T / 2;
+          const ty = 0.528 * H - node.hh / 2;
+          x = x + (tx - x) * glide;
+          y = y + (ty - y) * glide;
+          const targetScale = (0.70 * H) / node.hh;
+          sc = 1 + (targetScale - 1) * glide;
+          rotY = rotY + (-99 - rotY) * glide;
+          persp = persp + (2300 * u - persp) * glide;
+          perspOriginY = perspOriginY + (-0.30 * node.hh - perspOriginY) * glide;
+          node.wrap.style.opacity = '1';
+          node.wrap.style.zIndex = '50';
+
+          const pw = projectWidth(node, rotY, tz, persp) * sc;
+          const op = (0.42 * e) + (0.27 - 0.42 * e) * glide;
+          const offX = (20 + 10 * glide) * u;
+          const offY = (10 + 20 * glide) * u;
+          const blur = (15 + 27 * glide) * u;
+          activeRectShadow.style.opacity = String(op);
+          activeRectShadow.style.width = pw + 'px';
+          activeRectShadow.style.height = (node.hh * sc * 0.92) + 'px';
+          activeRectShadow.style.transform = `translate3d(${x + offX}px, ${y + offY}px, 0)`;
+          activeRectShadow.style.filter = `blur(${blur}px)`;
+
+          activeContactShadow.style.opacity = String(clamp(e, 0, 1) * (1 - glide * 0.45));
+          activeContactShadow.style.width = (pw * 1.15) + 'px';
+          activeContactShadow.style.height = (18 * u) + 'px';
+          activeContactShadow.style.transform = `translate3d(${x - pw * 0.07}px, ${groundY - 9 * u}px, 0)`;
+        } else {
+          const isMatch = activeCat === 'All' || node.b.group === activeCat;
+          node.wrap.style.opacity = isMatch ? String(shelfFade) : String(shelfFade * 0.20);
+          node.wrap.style.zIndex = e > 0.2 ? '20' : '10';
+          if (i === activePull && det <= 0.001) {
+            captionNode = node;
+            captionX = x + node.T / 2;
+            captionE = e;
+            const pw = projectWidth(node, rotY, tz, persp);
+            activeRectShadow.style.opacity = String(0.42 * e);
+            activeRectShadow.style.width = pw + 'px';
+            activeRectShadow.style.height = (node.hh * 0.94) + 'px';
+            activeRectShadow.style.transform = `translate3d(${x + 20 * u}px, ${y + 10 * u}px, 0)`;
+            activeRectShadow.style.filter = `blur(${15 * u}px)`;
+
+            activeContactShadow.style.opacity = String(e);
+            activeContactShadow.style.width = (pw * 1.18) + 'px';
+            activeContactShadow.style.height = (18 * u) + 'px';
+            activeContactShadow.style.transform = `translate3d(${x - pw * 0.09}px, ${groundY - 9 * u}px, 0)`;
+          }
+        }
+
+        node.wrap.style.perspective = `${Math.max(400, persp)}px`;
+        node.wrap.style.perspectiveOrigin = `50% ${perspOriginY}px`;
+        node.wrap.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${sc})`;
+        node.box.style.transform = `translateZ(${tz}px) rotateY(${rotY}deg)`;
+      });
+
+      if (captionNode && det < 0.05) {
+        bookCaption.textContent = titleCase(captionNode.b.spine);
+        bookCaption.style.left = captionX + 'px';
+        bookCaption.style.top = (groundY + 16 * u) + 'px';
+        bookCaption.style.opacity = String(smoothstep(0.55, 1, captionE));
+      } else {
+        bookCaption.style.opacity = '0';
+      }
+
+      if (sheet > 0.001 && sheetFade > 0.001) {
+        const hingeX = 0.695 * W - (bookNodes[detailBook]?.T || 80) * 0.5;
+        const grow = smoothstep(0.22, 1, sheet);
+        const angle = -92 * (1 - smoothstep(0, 0.5, sheet));
+        const sw = 180 + (hingeX + 60 - 180) * grow;
+        const sh = H * 0.66 + (H + 80 - H * 0.66) * grow;
+        unfoldSheet.style.width = sw + 'px';
+        unfoldSheet.style.height = sh + 'px';
+        unfoldSheet.style.left = (hingeX - sw) + 'px';
+        unfoldSheet.style.top = (H / 2 - sh / 2) + 'px';
+        unfoldSheet.style.transform = `perspective(1600px) rotateY(${angle}deg)`;
+        unfoldSheet.style.opacity = String(sheetFade);
+        unfoldSheetShade.style.opacity = String(0.13 * Math.pow(Math.abs(angle) / 92, 1.6));
+      } else {
+        unfoldSheet.style.opacity = '0';
+      }
+
+      const mT = smoothstep(0.10, 0.55, copy);
+      const dT = smoothstep(0.30, 0.75, copy);
+      const aT = smoothstep(0.48, 0.95, copy);
+      spreadMeta.style.opacity = String(mT);
+      spreadMeta.style.transform = `translateY(${(1 - mT) * 16}px)`;
+      spreadTitle.style.opacity = String(mT);
+      spreadTitle.style.transform = `translateY(${(1 - mT) * 16}px)`;
+      spreadDesc.style.opacity = String(dT);
+      spreadDesc.style.transform = `translateY(${(1 - dT) * 14}px)`;
+      spreadActions.style.opacity = String(aT);
+      spreadActions.style.transform = `translateY(${(1 - aT) * 12}px)`;
+    }
+
+    let lastTime = performance.now();
+    function stepSpring(s, target, k, c, dt) {
+      const a = -k * (s.x - target) - c * s.v;
+      s.v += a * dt;
+      s.x += s.v * dt;
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const sub = 4;
+      const sdt = dt / sub;
+      for (let step = 0; step < sub; step++) {
+        for (let i = 0; i < BOOKS.length; i++) {
+          stepSpring(springs.pull[i], i === activePull ? 1 : 0, 150, 19, sdt);
+        }
+        stepSpring(springs.glide, detailOpen ? 1 : 0, 95, 17, sdt);
+        stepSpring(springs.det, detailOpen ? 1 : 0, 70, 16.5, sdt);
+      }
+
+      const det = clamp(springs.det.x, 0, 1);
+      const glide = clamp(springs.glide.x, 0, 1);
+      renderFrame({
+        pullArr: springs.pull.map((s) => s.x),
+        anchorX: springs.anchorX.x,
+        det,
+        glide,
+        sheet: clamp(det * 1.15, 0, 1),
+        sheetFade: 1 - smoothstep(0.80, 0.99, det),
+        zoom: det,
+        copy: smoothstep(0.30, 1, det)
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    backBtn.addEventListener('click', closeDetail);
+    nextBookBtn.addEventListener('click', () => {
+      openDetail((detailBook + 1) % BOOKS.length);
+    });
+
+    readStoryBtn.addEventListener('click', () => {
+      const b = BOOKS[detailBook];
+      modalMeta.textContent = `VOLUME ${b.ed} · ${b.group.toUpperCase()} · ${b.cat}`;
+      modalTitle.textContent = titleCase(b.spine);
+      modalBody.textContent = b.desc;
+      modalBullets.innerHTML = (b.details || []).map(d => `<li>${d}</li>`).join('');
+      if (b.link) {
+        modalExtLink.style.display = 'inline-block';
+        modalExtLink.href = b.link;
+        modalExtLink.textContent = b.linkLabel || 'Open Live Link ↗';
+      } else {
+        modalExtLink.style.display = 'none';
+      }
+      storyModal.classList.add('open');
+    });
+
+    modalCloseBtn.addEventListener('click', () => storyModal.classList.remove('open'));
+    storyModal.addEventListener('click', (e) => {
+      if (e.target === storyModal) storyModal.classList.remove('open');
+    });
+
+    filterPills.querySelectorAll('.pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.getAttribute('data-cat');
+        applyFilter();
+      });
+    });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        computeMetrics();
+        buildShelf();
+      }, 160);
+    });
+
+    async function boot() {
+      computeMetrics();
+      const [emblems, lighthouse, glacier, moth, arch] = await Promise.all([
+        loadImg('emblems.png'),
+        loadImg('cover_lighthouse.jpg'),
+        loadImg('cover_glacier.jpg'),
+        loadImg('cover_moth.jpg'),
+        loadImg('cover_arch.jpg'),
+        document.fonts ? document.fonts.ready : Promise.resolve()
+      ]);
+      ASSETS.emblems = emblems;
+      ASSETS.cover_lighthouse = lighthouse;
+      ASSETS.cover_glacier = glacier;
+      ASSETS.cover_moth = moth;
+      ASSETS.cover_arch = arch;
+
+      buildShelf();
+      fillSpread(INITIAL_BOOK);
+      lastTime = performance.now();
+      requestAnimationFrame(tick);
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>
